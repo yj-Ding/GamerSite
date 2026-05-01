@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国象棋 - 小游戏大全</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">♟️ 中国象棋</div>
+      <div class="search-wrap"><input disabled value="分类：棋牌（独立页面本地实现）" /></div>
+      <div class="categories"><a class="category-btn active" href="../index.html">返回首页</a></div>
+    </div>
+  </header>
+  <main class="game-wrap">
+    <a class="back-link" href="../index.html">← 返回小游戏大厅</a>
+    <div class="note">操作说明：桌面端可用键盘，移动端提供触摸或虚拟按键。所有逻辑均为本地实现，不依赖外链。</div>
+    <section id="gameMount"></section>
+  </main>
+  <footer>仅供学习交流，游戏版权归原作者所有</footer>
+  <script src="../assets/js/games-data.js"></script>
+  <script src="../assets/js/games-engine.js"></script>
+  <script>
+    (() => {
+      const mount = document.getElementById('gameMount');
+      window.GameEngine.boot('xiangqi', mount);
+      window.addEventListener('beforeunload', () => window.GameEngine.destroy());
+    })();
+  </script>
+</body>
+</html>

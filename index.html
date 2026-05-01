@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小游戏大全 - 每款独立页面</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">🎮 小游戏大全</div>
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="搜索游戏名称" />
+      </div>
+      <div class="categories" id="categoryBar">
+        <button class="category-btn active" data-cat="全部">全部</button>
+        <button class="category-btn" data-cat="动作">动作</button>
+        <button class="category-btn" data-cat="益智">益智</button>
+        <button class="category-btn" data-cat="棋牌">棋牌</button>
+        <button class="category-btn" data-cat="体育">体育</button>
+        <button class="category-btn" data-cat="休闲">休闲</button>
+        <button class="category-btn" data-cat="射击">射击</button>
+        <button class="category-btn" data-cat="冒险">冒险</button>
+        <button class="category-btn" data-cat="双人">双人</button>
+        <button class="category-btn" data-cat="经典怀旧">经典怀旧</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div style="margin-bottom:12px;color:#5f6f62;">共 <b id="countLabel">0</b> 款，点击卡片进入独立游戏页面。</div>
+    <section class="game-grid" id="gameGrid"></section>
+  </main>
+
+  <footer>仅供学习交流，游戏版权归原作者所有</footer>
+
+  <script src="assets/js/games-data.js"></script>
+  <script>
+    (() => {
+      const gameGrid = document.getElementById("gameGrid");
+      const searchInput = document.getElementById("searchInput");
+      const categoryBar = document.getElementById("categoryBar");
+      const countLabel = document.getElementById("countLabel");
+      let category = "全部";
+      let keyword = "";
+
+      function render() {
+        gameGrid.innerHTML = "";
+        let visible = 0;
+        window.GAME_LIST.forEach((g) => {
+          const show = (category === "全部" || g.category === category) && (!keyword || g.name.toLowerCase().includes(keyword));
+          if (!show) return;
+          visible += 1;
+          const card = document.createElement("a");
+          card.className = "game-card";
+          card.href = "games/" + g.id + ".html";
+          card.setAttribute("data-game-id", g.id);
+          card.setAttribute("data-category", g.category);
+          card.setAttribute("data-type", "internal");
+          card.innerHTML = '<div class="game-icon">' + g.icon + '</div><div class="game-name">' + g.name + '</div><span class="tag">' + g.category + '</span>';
+          gameGrid.appendChild(card);
+        });
+        countLabel.textContent = String(visible);
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        keyword = e.target.value.trim().toLowerCase();
+        render();
+      });
+
+      categoryBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-btn");
+        if (!btn) return;
+        Array.from(categoryBar.querySelectorAll(".category-btn")).forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+        category = btn.dataset.cat;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
